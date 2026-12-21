@@ -1,0 +1,36 @@
+name: conferir
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recusar tipos de arquivo proibidos
+        # Pega também o que entrou à força com "git add -f".
+        run: |
+          proibidos=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$proibidos" ]; then
+            echo "Arquivos que o .gitignore proíbe:"
+            echo "$proibidos"
+            exit 1
+          fi
+      - name: Procurar segredos em todo o histórico
+        env:
+          VERSAO: 8.30.1
+          SOMA: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSAO}/gitleaks_${VERSAO}_linux_x64.tar.gz"
+          echo "$SOMA  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --verbose "$GITHUB_WORKSPACE"

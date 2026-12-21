@@ -1,0 +1,32 @@
+# segredos
+.env
+.env.*
+!.env.example
+*.age
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+# podem conter dado real
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ods
+*.csv
+!**/ficticio*.csv
+*.pdf
+*.zip
+*.dump
+*.sql.gz
+*.bak
+# material particular
+.privado/
+.claude/
+# gerados
+node_modules/
+target/
+build/
+dist/
+__pycache__/
