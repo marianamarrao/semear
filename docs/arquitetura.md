@@ -121,4 +121,4 @@ flowchart TD
 
 - A aplicação precisa caber em 512 MB de memória.
 - Há um servidor reserva, também gratuito, em outro fornecedor e sem dados reais no dia a dia. Numa queda, restaura-se nele a última cópia e troca-se o endereço. A troca é manual.
-- Kubernetes, filas e bancos extras não entram: custam memória e manutenção e não resolvem um problema desta escola.
+- Kubernetes, filas e bancos extras podem entrar, só com ferramentas gratuitas e, no começo, na máquina de quem desenvolve e com dados fictícios. A produção continua com um contêiner e um banco, para caber na memória.
