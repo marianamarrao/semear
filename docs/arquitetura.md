@@ -120,5 +120,5 @@ flowchart TD
 ## Limites conhecidos
 
 - A aplicação precisa caber em 512 MB de memória.
-- Não há servidor reserva. A resposta a uma queda é restaurar a última cópia.
+- Há um servidor reserva, também gratuito, em outro fornecedor e sem dados reais no dia a dia. Numa queda, restaura-se nele a última cópia e troca-se o endereço. A troca é manual.
 - Kubernetes, filas e bancos extras não entram: custam memória e manutenção e não resolvem um problema desta escola.
