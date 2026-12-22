@@ -132,6 +132,15 @@ flowchart LR
 - Versão das ações fixada, tempo limite em cada job e segredo só no job que precisa.
 - Código de um pull request nunca roda com segredo de publicação.
 
+## Práticas adotadas desde o primeiro código
+
+- Imagem Docker em etapas, com usuário sem privilégio e memória do Java limitada ao contêiner.
+- Banco fora do ar responde 503 com mensagem clara, sem detalhe interno.
+- Um erro numa tela mostra um aviso com "tentar novamente", nunca uma página em branco.
+- Carregamento e erro são anunciados ao leitor de tela por um componente único.
+- Limite de tentativas no acesso.
+- Mensagens de commit no padrão Conventional Commits.
+
 ## Limites conhecidos
 
 - A aplicação precisa caber em 512 MB de memória.
