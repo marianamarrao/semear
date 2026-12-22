@@ -117,6 +117,21 @@ flowchart TD
   h -- não --> j[Fim]
 ```
 
+## Integração e entrega
+
+Proposta, a montar junto com o primeiro código:
+
+```mermaid
+flowchart LR
+  pr[Pull request] --> t[Testes e cobertura] --> s[Análise no Sonar] --> m[Merge na main]
+  m --> te[Publica no teste] --> a{Uma pessoa aprova} --> p[Publica em produção]
+```
+
+- Sem teste verde não há merge nem publicação.
+- Pelo menos 70% de cobertura no código novo, e achado grave de segurança bloqueia.
+- Versão das ações fixada, tempo limite em cada job e segredo só no job que precisa.
+- Código de um pull request nunca roda com segredo de publicação.
+
 ## Limites conhecidos
 
 - A aplicação precisa caber em 512 MB de memória.
