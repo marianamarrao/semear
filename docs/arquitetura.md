@@ -14,7 +14,8 @@ flowchart LR
   G -- aprovação manual --> A
 ```
 
-- Um processo serve tela e API: uma origem só, sem CORS.
+- São três partes separadas: a tela (`frontend/`), a API (`backend/`) e o banco. A tela só conversa com a API, e só a API conversa com o banco.
+- Tela e API são publicadas juntas, no mesmo endereço. Isso evita uma porta a mais e deixa o acesso mais simples de proteger.
 - Teste e produção têm banco, credenciais e contas separados. Teste nunca recebe dado real.
 - A identidade da escola (nome, endereço, logotipo, modelos e textos) chega por configuração privada. Sem ela, o sistema mostra "Escola Exemplo".
 
@@ -109,8 +110,8 @@ flowchart TD
   a[Chamada concluída com falta] --> b[Secretaria escolhe dias ou horário]
   b --> c{Precisa de atestado?}
   c -- não --> f[Grava o abono]
-  c -- já chegou --> d[Valida e cifra o arquivo] --> f
-  c -- ainda não --> e[Entra em Atestado a anexar] --> f
+  c -- já chegou --> d[Registra os dados do atestado, sem o arquivo] --> f
+  c -- ainda não --> e[Entra em Atestado a receber] --> f
   f --> g[Recalcula a frequência]
   g --> h{Boletim já emitido?}
   h -- sim --> i[Marca como desatualizado]

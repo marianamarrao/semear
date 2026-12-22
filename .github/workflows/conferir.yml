@@ -33,4 +33,5 @@ jobs:
           curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSAO}/gitleaks_${VERSAO}_linux_x64.tar.gz"
           echo "$SOMA  gitleaks.tar.gz" | sha256sum -c -
           tar -xzf gitleaks.tar.gz gitleaks
-          ./gitleaks git --redact --verbose "$GITHUB_WORKSPACE"
+          # "-m" inclui o que entrou só ao resolver conflito num merge.
+          ./gitleaks git --redact --verbose --log-opts="--full-history --all --diff-filter=tuxdb -m" "$GITHUB_WORKSPACE"
