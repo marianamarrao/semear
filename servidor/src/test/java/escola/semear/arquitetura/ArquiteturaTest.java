@@ -77,11 +77,13 @@ class ArquiteturaTest {
             .should(dependerDaPorta("Alcance"))
             .because("quem decide o alcance é uma porta só da aplicação");
 
+    private static final String TRATADOR = "escola.semear.operacao.adaptador.entrada.erro.TratadorDeErros";
+
     static final ArchRule SO_UM_TRATADOR_MONTA_ERRO = methods().that().areAnnotatedWith(ExceptionHandler.class)
-            .should().beDeclaredInClassesThat().haveSimpleName("TratadorDeErros")
+            .should().beDeclaredInClassesThat().haveFullyQualifiedName(TRATADOR)
             .because("só um ponto do código monta a resposta de erro");
 
-    static final ArchRule SO_UM_TRATADOR_GERAL = noClasses().that().doNotHaveSimpleName("TratadorDeErros")
+    static final ArchRule SO_UM_TRATADOR_GERAL = noClasses().that().doNotHaveFullyQualifiedName(TRATADOR)
             .should().beAnnotatedWith(RestControllerAdvice.class)
             .orShould().beAnnotatedWith(ControllerAdvice.class)
             .because("só um ponto do código monta a resposta de erro");
@@ -140,6 +142,12 @@ class ArquiteturaTest {
     @DisplayName("Controlador que trata o próprio erro reprova")
     void controladorTrataOProprioErro() {
         reprova(SO_UM_TRATADOR_MONTA_ERRO);
+    }
+
+    @Test
+    @DisplayName("Segundo tratador geral de erros reprova")
+    void segundoTratadorGeral() {
+        reprova(SO_UM_TRATADOR_GERAL);
     }
 
     private static ArchRule[] regras(ArchRule modulos) {

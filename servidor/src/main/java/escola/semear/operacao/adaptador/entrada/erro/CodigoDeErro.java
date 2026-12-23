@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 /** Os códigos fixos da API, com o texto simples de cada um. */
 public enum CodigoDeErro {
-    ENTRADA_INVALIDA("Alguns campos não estão certos."),
+    ENTRADA_INVALIDA("O pedido não está no formato esperado. Confira os campos indicados."),
     SEM_SESSAO("Entre de novo para continuar."),
     SEM_PERMISSAO("Você não pode fazer isso."),
     NAO_ENCONTRADO("Não encontramos o que você pediu."),
