@@ -42,11 +42,19 @@ public class RegistroDoPedidoFiltro extends OncePerRequestFilter {
         resposta.setHeader(CABECALHO, id);
         MDC.put(CHAVE_DO_REGISTRO, id);
         long inicio = System.nanoTime();
+        boolean escapou = false;
         try {
             cadeia.doFilter(pedido, resposta);
+        } catch (ServletException | IOException | RuntimeException | Error e) {
+            escapou = true;
+            // Só o tipo, nunca a mensagem: ela pode repetir o que a pessoa digitou.
+            LOG.error("erro sem tratamento tipo={}", e.getClass().getSimpleName());
+            throw e;
         } finally {
             long ms = (System.nanoTime() - inicio) / 1_000_000;
-            LOG.info("metodo={} rota={} resposta={} ms={}", metodo(pedido), rota(pedido), resposta.getStatus(), ms);
+            // Erro que escapa vira 500 no servidor só depois deste filtro.
+            int status = escapou ? HttpServletResponse.SC_INTERNAL_SERVER_ERROR : resposta.getStatus();
+            LOG.info("metodo={} rota={} resposta={} ms={}", metodo(pedido), rota(pedido), status, ms);
             MDC.remove(CHAVE_DO_REGISTRO);
         }
     }
