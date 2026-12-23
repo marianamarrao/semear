@@ -1,0 +1,40 @@
+name: testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Suíte do servidor, com PostgreSQL em contêiner
+        working-directory: servidor
+        run: mvn -B test
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          cache-dependency-path: tela/package-lock.json
+
+      - name: Tela, com TypeScript estrito
+        working-directory: tela
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Imagem Docker, do Dockerfile do repositório
+        run: docker build -t semear:pr .
