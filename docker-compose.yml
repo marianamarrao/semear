@@ -1,0 +1,37 @@
+# Sobe o banco e a aplicação. Uso: cp .env.example .env (uma vez) e docker compose up -d --build
+# A senha vem do arquivo .env (copie de .env.example), nunca deste arquivo.
+name: semear
+
+services:
+  banco:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_DB: ${BANCO_NOME:-semear}
+      POSTGRES_USER: ${BANCO_USUARIO:-semear}
+      POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA no arquivo .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - banco-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  aplicacao:
+    build: .
+    environment:
+      BANCO_URL: jdbc:postgresql://banco:5432/${BANCO_NOME:-semear}
+      BANCO_USUARIO: ${BANCO_USUARIO:-semear}
+      BANCO_SENHA: ${BANCO_SENHA:?defina BANCO_SENHA no arquivo .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  banco-dados:
+    name: semear-banco-dados

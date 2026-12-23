@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+docs
+prompts
+rules
+tools
+**/node_modules
+**/target
+**/dist
