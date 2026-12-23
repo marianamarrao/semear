@@ -36,6 +36,11 @@ class TurmaExemploControllerTest {
         String naoAlcancada = mvc.perform(get("/teste/exemplo/turmas/2").header(PESSOA, "professora-exemplo"))
                 .andExpect(status().isNotFound()).andReturn().getResponse().getContentAsString();
 
-        assertThat(naoAlcancada).isEqualTo(inexistente);
+        // O identificador muda a cada pedido; o resto da resposta tem de ser igual.
+        assertThat(semIdentificador(naoAlcancada)).isEqualTo(semIdentificador(inexistente));
+    }
+
+    private static String semIdentificador(String json) {
+        return json.replaceAll("\"identificador\":\"[^\"]*\"", "");
     }
 }

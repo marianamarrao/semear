@@ -1,6 +1,7 @@
 package escola.semear.arquitetura;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -10,6 +11,9 @@ import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
@@ -73,6 +77,15 @@ class ArquiteturaTest {
             .should(dependerDaPorta("Alcance"))
             .because("quem decide o alcance é uma porta só da aplicação");
 
+    static final ArchRule SO_UM_TRATADOR_MONTA_ERRO = methods().that().areAnnotatedWith(ExceptionHandler.class)
+            .should().beDeclaredInClassesThat().haveSimpleName("TratadorDeErros")
+            .because("só um ponto do código monta a resposta de erro");
+
+    static final ArchRule SO_UM_TRATADOR_GERAL = noClasses().that().doNotHaveSimpleName("TratadorDeErros")
+            .should().beAnnotatedWith(RestControllerAdvice.class)
+            .orShould().beAnnotatedWith(ControllerAdvice.class)
+            .because("só um ponto do código monta a resposta de erro");
+
     @Test
     @DisplayName("O projeto segue as regras de camadas, módulos e alcance")
     void projetoSegueAsRegras() {
@@ -123,9 +136,16 @@ class ArquiteturaTest {
         reprova(CASO_DE_USO_PASSA_PELO_ALCANCE);
     }
 
+    @Test
+    @DisplayName("Controlador que trata o próprio erro reprova")
+    void controladorTrataOProprioErro() {
+        reprova(SO_UM_TRATADOR_MONTA_ERRO);
+    }
+
     private static ArchRule[] regras(ArchRule modulos) {
         return new ArchRule[] {DOMINIO_SO_JAVA, APLICACAO_SEM_FRAMEWORK, APLICACAO_SEM_ADAPTADOR,
-                ENTRADA_SEM_SAIDA_NEM_DOMINIO, SAIDA_SEM_ENTRADA, modulos, CASO_DE_USO_PASSA_PELO_ALCANCE};
+                ENTRADA_SEM_SAIDA_NEM_DOMINIO, SAIDA_SEM_ENTRADA, modulos, CASO_DE_USO_PASSA_PELO_ALCANCE,
+                SO_UM_TRATADOR_MONTA_ERRO, SO_UM_TRATADOR_GERAL};
     }
 
     private static void reprova(ArchRule regra) {
