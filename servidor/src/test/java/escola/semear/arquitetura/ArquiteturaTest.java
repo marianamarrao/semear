@@ -47,7 +47,8 @@ class ArquiteturaTest {
 
     static final ArchRule APLICACAO_SEM_FRAMEWORK = noClasses().that().resideInAPackage("..aplicacao..")
             .should().dependOnClassesThat().resideInAnyPackage(
-                    "org.springframework..", "jakarta.persistence..", "jakarta.servlet..", "org.hibernate..")
+                    "org.springframework..", "jakarta.persistence..", "jakarta.servlet..", "org.hibernate..",
+                    "java.sql..", "javax.sql..")
             .because("a aplicação pede o que precisa por portas");
 
     static final ArchRule APLICACAO_SEM_ADAPTADOR = noClasses().that().resideInAPackage("..aplicacao..")
@@ -99,6 +100,18 @@ class ArquiteturaTest {
     }
 
     @Test
+    @DisplayName("Adaptador de entrada usando domínio ou adaptador de saída reprova")
+    void entradaComDominioOuSaida() {
+        reprova(ENTRADA_SEM_SAIDA_NEM_DOMINIO);
+    }
+
+    @Test
+    @DisplayName("Adaptador de saída usando adaptador de entrada reprova")
+    void saidaComEntrada() {
+        reprova(SAIDA_SEM_ENTRADA);
+    }
+
+    @Test
     @DisplayName("Adaptador usando o adaptador de outro módulo reprova")
     void tabelaDeOutroModulo() {
         reprova(adaptadoresSemOutroModulo(ERRADAS));
@@ -130,7 +143,8 @@ class ArquiteturaTest {
             @Override
             public void check(JavaClass c, ConditionEvents eventos) {
                 boolean usa = c.getDirectDependenciesFromSelf().stream()
-                        .anyMatch(d -> d.getTargetClass().getSimpleName().equals(nome));
+                        .anyMatch(d -> d.getTargetClass().getSimpleName().equals(nome)
+                                && d.getTargetClass().getPackageName().endsWith(".aplicacao.porta"));
                 if (!usa) {
                     eventos.add(SimpleConditionEvent.violated(c, c.getName() + " não passa pela porta " + nome));
                 }
