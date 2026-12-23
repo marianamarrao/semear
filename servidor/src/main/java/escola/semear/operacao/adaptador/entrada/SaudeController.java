@@ -5,7 +5,7 @@ import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Saúde do processo. Não toca no banco nem revela versão ou configuração (AZ-04). */
+/** Saúde do processo. Não toca no banco nem revela versão ou configuração. */
 @RestController
 public class SaudeController {
 

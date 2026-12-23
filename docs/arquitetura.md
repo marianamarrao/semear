@@ -1,6 +1,6 @@
 # Arquitetura
 
-Visão geral para quem vai programar. É uma proposta: ainda não há código, e as escolhas podem mudar até a primeira versão.
+Visão geral para quem vai programar. Por enquanto só a base está pronta, e o resto é proposta: as escolhas podem mudar até a primeira versão.
 
 ## Visão geral
 
@@ -14,7 +14,7 @@ flowchart LR
   G -- aprovação manual --> A
 ```
 
-- São três partes separadas: a tela (`frontend/`), a API (`backend/`) e o banco. A tela só conversa com a API, e só a API conversa com o banco.
+- São três partes separadas: a tela (`tela/`), a API (`servidor/`) e o banco. A tela só conversa com a API, e só a API conversa com o banco.
 - Tela e API são publicadas juntas, no mesmo endereço. Isso evita uma porta a mais e deixa o acesso mais simples de proteger.
 - Teste e produção têm banco, credenciais e contas separados. Teste nunca recebe dado real.
 - A identidade da escola (nome, endereço, logotipo, modelos e textos) chega por configuração privada. Sem ela, o sistema mostra "Escola Exemplo".

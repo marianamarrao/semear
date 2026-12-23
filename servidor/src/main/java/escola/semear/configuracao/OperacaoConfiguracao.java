@@ -11,7 +11,7 @@ import escola.semear.operacao.adaptador.saida.VerificadorDoBancoJdbc;
 import escola.semear.operacao.aplicacao.ConsultarSaudeDoBanco;
 import escola.semear.operacao.aplicacao.porta.VerificadorDoBanco;
 
-/** Liga as partes do módulo operacao: a aplicação não conhece o Spring (ADR-008). */
+/** Liga as partes do módulo operacao: a aplicação não conhece o Spring. */
 @Configuration
 public class OperacaoConfiguracao {
 

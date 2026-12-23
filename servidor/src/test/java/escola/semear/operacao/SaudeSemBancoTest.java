@@ -16,7 +16,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/** O banco cai depois da partida: /health continua 200 e /health/banco vira 503 (AZ-04, AZ-05). */
+/** O banco cai depois da partida: /health continua 200 e /health/banco vira 503. */
 @Testcontainers
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class SaudeSemBancoTest {
@@ -34,7 +34,7 @@ class SaudeSemBancoTest {
     }
 
     @Test
-    @DisplayName("AZ-04 e AZ-05 com o banco parado, /health dá 200 e /health/banco dá 503 genérico")
+    @DisplayName("Com o banco parado, /health dá 200 e /health/banco dá 503 genérico")
     void bancoParado() throws Exception {
         BANCO.getDockerClient().pauseContainerCmd(BANCO.getContainerId()).exec();
         try {

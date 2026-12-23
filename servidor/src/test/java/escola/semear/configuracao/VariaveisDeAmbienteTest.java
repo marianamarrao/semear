@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class VariaveisDeAmbienteTest {
 
     @Test
-    @DisplayName("AZ-08 sem BANCO_URL, a mensagem diz qual variável falta")
+    @DisplayName("Sem BANCO_URL, a mensagem diz qual variável falta")
     void dizQualFalta() {
         Map<String, String> ambiente = Map.of("BANCO_USUARIO", "u", "BANCO_SENHA", "s");
 
@@ -22,7 +22,7 @@ class VariaveisDeAmbienteTest {
     }
 
     @Test
-    @DisplayName("AZ-08 variável vazia conta como ausente")
+    @DisplayName("Variável vazia conta como ausente")
     void vaziaContaComoAusente() {
         Map<String, String> ambiente = Map.of("BANCO_URL", " ", "BANCO_USUARIO", "u", "BANCO_SENHA", "s");
 
@@ -30,7 +30,7 @@ class VariaveisDeAmbienteTest {
     }
 
     @Test
-    @DisplayName("AZ-08 a mensagem nunca mostra o valor de uma variável")
+    @DisplayName("A mensagem nunca mostra o valor de uma variável")
     void naoMostraValor() {
         Map<String, String> ambiente = Map.of("BANCO_URL", "valor-sentinela-url", "BANCO_USUARIO", "valor-sentinela-usuario");
 
@@ -41,7 +41,7 @@ class VariaveisDeAmbienteTest {
     }
 
     @Test
-    @DisplayName("AZ-08 com todas as variáveis, a partida segue")
+    @DisplayName("Com todas as variáveis, a partida segue")
     void comTodasSegue() {
         Map<String, String> ambiente = Map.of("BANCO_URL", "x", "BANCO_USUARIO", "u", "BANCO_SENHA", "s");
 

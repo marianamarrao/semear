@@ -43,7 +43,7 @@ class SaudeBancoControllerTest {
     }
 
     @Test
-    @DisplayName("AZ-05 banco ligado: /health/banco responde 200")
+    @DisplayName("Banco ligado: /health/banco responde 200")
     void ligado() throws Exception {
         mvc.perform(get("/health/banco"))
                 .andExpect(status().isOk())
@@ -51,7 +51,7 @@ class SaudeBancoControllerTest {
     }
 
     @Test
-    @DisplayName("AZ-05 banco desligado: /health/banco responde 503 com corpo genérico")
+    @DisplayName("Banco desligado: /health/banco responde 503 com corpo genérico")
     void desligado() throws Exception {
         Banco.RESPONDE.set(false);
 

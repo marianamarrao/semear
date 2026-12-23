@@ -48,13 +48,13 @@ class ConsultarSaudeDoBancoTest {
     }, relogio, Duration.ofSeconds(10));
 
     @Test
-    @DisplayName("AZ-05 banco que responde fica OK")
+    @DisplayName("Banco que responde fica OK")
     void bancoQueResponde() {
         assertThat(caso.executar()).isEqualTo(ConsultarSaudeDoBanco.Estado.OK);
     }
 
     @Test
-    @DisplayName("AZ-05 banco que não responde fica INDISPONIVEL")
+    @DisplayName("Banco que não responde fica INDISPONIVEL")
     void bancoQueNaoResponde() {
         responde.set(false);
 
