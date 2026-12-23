@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import escola.semear.operacao.aplicacao.ConsultarSaudeDoBanco;
 
-/** Diz só se o banco funciona: sem versão, endereço ou mensagem de erro (AZ-05). */
+/** Diz só se o banco funciona: sem versão, endereço ou mensagem de erro. */
 @RestController
 public class SaudeBancoController {
 

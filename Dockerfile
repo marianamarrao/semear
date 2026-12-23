@@ -1,4 +1,4 @@
-# Uma imagem só: a tela é construída e servida pelo próprio servidor (ADR-001).
+# Uma imagem só: a tela é construída e servida pelo próprio servidor.
 
 FROM node:22.24.0-alpine AS tela
 WORKDIR /tela
@@ -13,7 +13,7 @@ COPY servidor/pom.xml ./
 RUN mvn -B -q dependency:go-offline
 COPY servidor/src ./src
 COPY --from=tela /tela/dist ./src/main/resources/static
-# Os testes rodam no GitHub (T-AZ-10), com PostgreSQL em contêiner.
+# Os testes rodam no GitHub, com PostgreSQL em contêiner.
 RUN mvn -B -q -DskipTests package
 
 FROM eclipse-temurin:21.0.13.1_2-jre-alpine

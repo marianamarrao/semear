@@ -1,4 +1,4 @@
-// Única camada que chama a API (spec 015, telas.md).
+// Única camada que chama a API.
 
 export type EstadoDoBanco = "ok" | "indisponivel";
 

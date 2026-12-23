@@ -7,7 +7,7 @@ import java.time.Instant;
 import escola.semear.operacao.aplicacao.porta.VerificadorDoBanco;
 
 /**
- * Caso de uso: informa só se o banco está funcionando, sem detalhe técnico (AZ-05).
+ * Caso de uso: informa só se o banco está funcionando, sem detalhe técnico.
  * Guarda a última resposta por alguns segundos, para pedidos repetidos não manterem o banco acordado.
  */
 public class ConsultarSaudeDoBanco {

@@ -17,7 +17,7 @@ class SaudeControllerTest {
     private MockMvc mvc;
 
     @Test
-    @DisplayName("AZ-04 /health responde 200 sem banco")
+    @DisplayName("/health responde 200 sem banco")
     void saudeResponde200() throws Exception {
         mvc.perform(get("/health"))
                 .andExpect(status().isOk())

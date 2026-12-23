@@ -2,7 +2,7 @@
 
 Sistema web para uma escola registrar notas, chamada e conteúdo das aulas, e emitir boletins e atas.
 
-**Situação:** em planejamento. Ainda não há código.
+**Situação:** em construção. Por enquanto há só a base: o servidor responde se está no ar e se o banco funciona, e uma página mostra esse estado.
 
 ## O que vai fazer
 

@@ -18,7 +18,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
-/** Sobe a aplicação inteira com PostgreSQL de verdade em contêiner (AZ-07). */
+/** Sobe a aplicação inteira com PostgreSQL de verdade em contêiner. */
 @Testcontainers
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class SaudeComBancoRealTest {
@@ -39,7 +39,7 @@ class SaudeComBancoRealTest {
     }
 
     @Test
-    @DisplayName("AZ-07 /health responde 200 com a aplicação inteira")
+    @DisplayName("/health responde 200 com a aplicação inteira")
     void saude() throws Exception {
         HttpResponse<String> resposta = pedir("/health");
 
@@ -48,7 +48,7 @@ class SaudeComBancoRealTest {
     }
 
     @Test
-    @DisplayName("AZ-05 /health/banco responde 200 com o PostgreSQL de verdade")
+    @DisplayName("/health/banco responde 200 com o PostgreSQL de verdade")
     void saudeDoBanco() throws Exception {
         HttpResponse<String> resposta = pedir("/health/banco");
 
@@ -57,7 +57,7 @@ class SaudeComBancoRealTest {
     }
 
     @Test
-    @DisplayName("AZ-03 a migration inicial foi aplicada uma vez, com sucesso")
+    @DisplayName("A migration inicial foi aplicada uma vez, com sucesso")
     void migrationAplicada() {
         assertThat(jdbc.queryForList("SELECT version FROM flyway_schema_history WHERE success", String.class))
                 .containsExactly("1");
